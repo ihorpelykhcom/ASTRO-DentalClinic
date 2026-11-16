@@ -1,52 +1,103 @@
 ---
+import Animate from './Animate.astro';
+
+const faqs = [
+  {
+    q: "З чого почати, якщо я не знаю, яке лікування мені потрібне?",
+    a: "Запишіться на первинну консультацію. Лікар проведе візуальний огляд, зробить цифровий знімок, вислухає ваші побажання та детально пояснить стан зубів. Ви отримаєте чіткий план дій без жодних нав'язувань."
+  },
+  {
+    q: "Що входить у первинну консультацію стоматолога?",
+    a: "Діагностичний огляд порожнини рота, фотопротокол, аналіз рентген-знімків, консультація суміжних спеціалістів (за потреби) та складання письмового плану лікування з фіксованою вартістю."
+  },
+  {
+    q: "Коли я дізнаюся точну вартість лікування?",
+    a: "Повна сума фіксується у плані лікування одразу після огляду та діагностики до початку будь-яких маніпуляцій. Якщо під час лікування виникає потреба в змінах, вони попередньо узгоджуються з вами."
+  },
+  {
+    q: "Чи боляче проходити лікування або імплантацію?",
+    a: "Ні, ми застосовуємо сучасні комп'ютерні анестетики та сертифіковані знеболювальні препарати. Процедура абсолютно безболісна. Лікар постійно контролює ваш стан і робить паузи за вашим сигналом."
+  },
+  {
+    q: "Чи можна розбити оплату на кілька етапів?",
+    a: "Так, оплата здійснюється поетапно за фактом виконаних робіт відповідно до вашого плану. Для тривалого ортодонтичного чи ортопедичного лікування доступне безвідсоткове розтермінування."
+  },
+  {
+    q: "Як підготуватися до першого візиту?",
+    a: "Спеціальної підготовки не потрібно: почистіть зуби перед прийомом і обов'язково перекусіть. Якщо ви маєте попередні панорамні знімки або КТ останніх 6 місяців, візьміть їх із собою."
+  },
+];
 ---
 
-<section class="section-gap bg-white">
+<section class="section-gap bg-slate-50/60 border-b border-slate-100">
   <div class="section-container">
-    <div data-animate class="anim-fade-up">
-      <h2 class="heading-lg text-center mb-12">Що варто знати перед першим візитом</h2>
+    <div class="text-center max-w-2xl mx-auto mb-12 md:mb-16">
+      <Animate>
+        <span class="text-xs font-bold uppercase tracking-wider text-primary">Відповіді на запитання</span>
+        <h2 class="heading-lg text-slate-900 mt-2 mb-3">Що варто знати перед першим візитом</h2>
+        <p class="body-md text-slate-600">Відповідаємо на найпоширеніші запитання наших пацієнтів.</p>
+      </Animate>
     </div>
-    <div class="max-w-3xl mx-auto space-y-4" data-stagger>
-      {[
-        {"q": "З чого почати, якщо я не знаю, яке лікування потрібне?", "a": "Оберіть консультацію у формі запису. Під час першого візиту лікар вислухає ваш запит, проведе огляд і пояснить, чи потрібна додаткова діагностика. Після цього ви обговорите можливі наступні кроки."},
-        {"q": "Що входить у першу консультацію стоматолога?", "a": "Знайомство з вашим запитом, обговорення стану здоров’я та огляд зубів. Лікар пояснить свої висновки, запропонує план подальших дій і відповість на запитання. Необхідність та вартість додаткових досліджень обговорюються окремо."},
-        {"q": "Коли я дізнаюся повну вартість лікування?", "a": "Після огляду та необхідної діагностики лікар складає план із кошторисом. Ви погоджуєте обсяг робіт до початку. Якщо план потребуватиме змін, їх спочатку обговорять із вами. Ціни на цьому демосайті наведено для прикладу."},
-        {"q": "Що робити, якщо я хвилююся перед прийомом?", "a": "Скажіть про це під час запису та на початку візиту. Обговоримо ваші побоювання, комфортний темп і можливість перерв. Питання знеболення лікар розглядає індивідуально перед процедурою."},
-        {"q": "Чи можна розділити лікування на етапи?", "a": "Послідовність і строки залежать від стану зубів та обраного лікування. На консультації обговоріть із лікарем свої пріоритети, графік і бюджет — це допоможе скласти прийнятний для вас план."},
-        {"q": "Чи потрібно одразу погоджуватися на лікування?", "a": "Ви можете поставити запитання, обговорити альтернативи та взяти час на рішення. Мета консультації — допомогти вам зрозуміти ситуацію й можливі варіанти."},
-        {"q": "Як підтримувати результат після лікування?", "a": "Наприкінці прийому лікар пояснить домашній догляд і погодить подальші контрольні візити. Рекомендації та графік залежать від вашого стану й проведеного лікування."},
-      ].map((faq, i) => (
-        <div class="anim-fade-up stagger-item" data-animate>
-          <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
-            <button class="faq-toggle w-full flex items-center justify-between p-6 text-left" data-index={i}>
-              <span class="font-semibold text-on-surface pr-4">{faq.q}</span>
-              <svg class="faq-chevron w-5 h-5 text-primary flex-shrink-0 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-              </svg>
+
+    <div class="max-w-3xl mx-auto space-y-3.5" data-stagger>
+      {faqs.map((faq, i) => (
+        <Animate stagger>
+          <div class="faq-item bg-white rounded-2xl border border-slate-200/80 shadow-xs hover:border-slate-300 transition-colors duration-150 overflow-hidden">
+            <button
+              class="faq-toggle w-full flex items-center justify-between p-5 md:p-6 text-left cursor-pointer select-none"
+              aria-expanded="false"
+              aria-controls={`faq-answer-${i}`}
+            >
+              <span class="font-bold text-slate-900 text-base md:text-lg pr-4">{faq.q}</span>
+              <span class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 flex-shrink-0 transition-transform duration-200 faq-icon">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </span>
             </button>
-            <div class="faq-answer hidden px-6 pb-6">
-              <p class="body-md">{faq.a}</p>
+            <div
+              id={`faq-answer-${i}`}
+              class="faq-content grid grid-rows-[0fr] transition-[grid-template-rows] duration-200 ease-out"
+            >
+              <div class="overflow-hidden">
+                <p class="px-5 pb-5 md:px-6 md:pb-6 text-slate-600 text-sm md:text-base leading-relaxed border-t border-slate-100/80 pt-4">
+                  {faq.a}
+                </p>
+              </div>
             </div>
           </div>
-        </div>
+        </Animate>
       ))}
     </div>
   </div>
 </section>
 
+<style>
+  .faq-item.is-open .faq-content {
+    grid-template-rows: 1fr;
+  }
+  .faq-item.is-open .faq-icon {
+    transform: rotate(180deg);
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+  }
+</style>
+
 <script>
   document.querySelectorAll('.faq-toggle').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const answer = btn.parentElement!.querySelector('.faq-answer') as HTMLElement;
-      const chevron = btn.querySelector('.faq-chevron') as HTMLElement;
-      const isOpen = !answer.classList.contains('hidden');
+      const item = btn.closest('.faq-item');
+      const isOpen = item?.classList.contains('is-open');
 
-      document.querySelectorAll('.faq-answer').forEach((a) => a.classList.add('hidden'));
-      document.querySelectorAll('.faq-chevron').forEach((c) => c.classList.remove('rotate-180'));
+      // Close all others
+      document.querySelectorAll('.faq-item').forEach((other) => {
+        other.classList.remove('is-open');
+        other.querySelector('.faq-toggle')?.setAttribute('aria-expanded', 'false');
+      });
 
       if (!isOpen) {
-        answer.classList.remove('hidden');
-        chevron.classList.add('rotate-180');
+        item?.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
       }
     });
   });

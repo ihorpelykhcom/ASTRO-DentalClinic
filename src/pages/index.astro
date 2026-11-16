@@ -19,9 +19,9 @@ import '../styles/global.css';
 ---
 
 <Layout title="DentalPro — стоматологія та план лікування | Консультація">
-  <div class="min-h-screen bg-on-surface/10 p-3 md:p-5">
-    <div class="min-h-screen bg-surface rounded-[2rem] md:rounded-[3rem]" style="clip-path: inset(0 round 2rem)">
-      <Header />
+  <div class="min-h-screen bg-surface flex flex-col">
+    <Header />
+    <main class="flex-grow">
       <Hero />
       <TrustBar />
       <About />
@@ -35,7 +35,7 @@ import '../styles/global.css';
       <FAQ />
       <CTA />
       <Contact />
-      <Footer />
-    </div>
+    </main>
+    <Footer />
   </div>
 </Layout>

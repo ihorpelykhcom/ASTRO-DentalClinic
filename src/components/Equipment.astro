@@ -2,43 +2,73 @@
 import Animate from './Animate.astro';
 
 const items = [
-  { title: 'Внутрішньоротовий 3D-сканер', desc: 'Створює цифрову модель зубів для планування реставрацій та ортодонтичного лікування.', img: '/equipment-scanner.webp' },
-  { title: 'Внутрішньоротова камера', desc: 'Показує збільшене зображення зубів на екрані, щоб лікар міг пояснити свої висновки.', img: '/equipment-camera.webp' },
-  { title: 'Стоматологічний лазер', desc: 'Інструмент для окремих стоматологічних процедур. Доцільність застосування визначає лікар.', img: '/equipment-laser.webp' },
-  { title: 'Цифрова рентген-система', desc: 'Допомагає оцінити стан зубів і навколишніх тканин, коли для планування потрібен знімок.', img: '/equipment-xray.webp' },
+  {
+    title: 'Внутрішньоротовий 3D-сканер',
+    desc: 'Миттєве цифрове сканування без неприємних зліпків. Точність до мікрона для ідеальних коронок і брекетів.',
+    img: '/equipment-scanner.webp'
+  },
+  {
+    title: 'Дентальна інтраоральна камера',
+    desc: 'Виводить збільшене фото зуба на монітор перед вами — ви самі бачите реальний стан ротової порожнини.',
+    img: '/equipment-camera.webp'
+  },
+  {
+    title: 'Діагностична цифрова рентген-система',
+    desc: 'Знижене до 90% променеве навантаження у порівнянні зі старими апаратами. Миттєві деталізовані знімки.',
+    img: '/equipment-xray.webp'
+  },
+  {
+    title: 'Стоматологічний лазер',
+    desc: 'Безкровна та безболісна пластика м’яких тканин ясен з прискореним періодом природного загоєння.',
+    img: '/equipment-laser.webp'
+  },
 ];
 ---
 
-<section class="section-gap bg-white">
+<section class="section-gap bg-slate-50/60 border-b border-slate-100">
   <div class="section-container">
-    <div class="grid md:grid-cols-2 gap-12 md:gap-16">
-      <div class="md:sticky md:top-28 md:self-start">
+    <div class="grid md:grid-cols-12 gap-10 lg:gap-16 items-start">
+      <div class="md:col-span-5 md:sticky md:top-28">
         <Animate direction="left">
-          <div>
-            <h2 class="heading-lg mb-6">Технології, які допомагають лікарю</h2>
-            <p class="text-sm text-on-surface-variant mb-3">Обладнання в роботі • ілюстративні фото</p>
-            <p class="body-lg mb-6">Сканування, фотодіагностика та цифрові знімки допомагають побачити деталі й пояснити вам план лікування. Лікар обирає потрібні дослідження за результатами огляду.</p>
-            <ul class="space-y-3">
-              {['Цифрова модель зубів для планування', 'Зображення, які можна обговорити разом', 'Дослідження за призначенням лікаря', 'Контроль на різних етапах лікування'].map((item) => (
-                <li class="flex items-center gap-3">
-                  <svg class="w-5 h-5 text-primary flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd"/></svg>
-                  <span class="text-on-surface">{item}</span>
-                </li>
-              ))}
-            </ul>
+          <span class="text-xs font-bold uppercase tracking-wider text-primary">Технологічний парк</span>
+          <h2 class="heading-lg text-slate-900 mt-2 mb-4">Сучасне обладнання світового рівня</h2>
+          <p class="body-md text-slate-600 mb-6">
+            Працюємо лише на сертифікованому обладнанні виробництва Німеччини, Швейцарії та США, що гарантує безпеку та максимальну точність діагностики.
+          </p>
+          <div class="space-y-3 p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
+            <div class="flex items-center gap-3 text-sm text-slate-700 font-medium">
+              <svg class="w-5 h-5 text-emerald-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+              <span>Мінімальне променеве навантаження</span>
+            </div>
+            <div class="flex items-center gap-3 text-sm text-slate-700 font-medium">
+              <svg class="w-5 h-5 text-emerald-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+              <span>Стерилізація інструментів за стандартом B</span>
+            </div>
+            <div class="flex items-center gap-3 text-sm text-slate-700 font-medium">
+              <svg class="w-5 h-5 text-emerald-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+              <span>Візуалізація плану в 3D до початку лікування</span>
+            </div>
           </div>
         </Animate>
       </div>
-      <div class="space-y-6" data-stagger>
+
+      <div class="md:col-span-7 grid sm:grid-cols-2 gap-5" data-stagger>
         {items.map((item) => (
           <Animate stagger>
-            <div class="bg-white rounded-3xl overflow-hidden shadow-lg group">
-              <div class="overflow-hidden">
-                <img src={item.img} alt={item.title} class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500" />
-              </div>
-              <div class="p-6">
-                <h3 class="heading-md mb-1">{item.title}</h3>
-                <p class="text-on-surface-variant text-sm">{item.desc}</p>
+            <div class="h-full bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-xs hover:shadow-md hover:border-slate-300 transition-all duration-200 flex flex-col justify-between group">
+              <div>
+                <div class="overflow-hidden aspect-[4/3] bg-slate-100">
+                  <img
+                    src={item.img}
+                    alt={item.title}
+                    class="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="p-5">
+                  <h3 class="text-base font-bold text-slate-900 mb-1.5">{item.title}</h3>
+                  <p class="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+                </div>
               </div>
             </div>
           </Animate>

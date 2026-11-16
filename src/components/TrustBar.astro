@@ -1,20 +1,23 @@
 ---
 import Animate from './Animate.astro';
+
+const pillars = [
+  { step: '01', title: 'Детальний огляд', desc: 'Вислухаємо скарги, проведемо діагностику' },
+  { step: '02', title: 'Зрозумілий план', desc: 'Пояснимо варіанти лікування простими словами' },
+  { step: '03', title: 'Точний кошторис', desc: 'Фіксуємо ціну та обсяг робіт до початку' },
+  { step: '04', title: 'Постійна підтримка', desc: 'Надаємо рекомендації та ведемо після візиту' },
+];
 ---
 
-<section class="bg-white py-12 md:py-16">
+<section class="bg-white py-10 md:py-14 border-b border-slate-100">
   <div class="section-container">
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6" data-stagger>
-      {[
-        { num: 'Огляд', label: 'Розберемося, що вас турбує' },
-        { num: 'План', label: 'Пояснимо варіанти лікування' },
-        { num: 'Кошторис', label: 'Погодимо вартість до початку' },
-        { num: 'Турбота', label: 'Підкажемо, як зберегти результат' },
-      ].map((stat) => (
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6" data-stagger>
+      {pillars.map((item) => (
         <Animate stagger>
-          <div class="glass-card p-5 md:p-6 text-center">
-            <p class="text-xl md:text-2xl font-bold text-primary">{stat.num}</p>
-            <p class="text-body-md text-on-surface-variant mt-1">{stat.label}</p>
+          <div class="h-full p-5 md:p-6 rounded-2xl border border-slate-100 bg-slate-50/60 hover:bg-white hover:border-slate-200 transition-colors duration-200">
+            <span class="text-xs font-bold text-primary tracking-wider uppercase">{item.step}</span>
+            <h3 class="text-base font-semibold text-slate-900 mt-1 mb-1">{item.title}</h3>
+            <p class="text-xs md:text-sm text-slate-600 leading-relaxed">{item.desc}</p>
           </div>
         </Animate>
       ))}

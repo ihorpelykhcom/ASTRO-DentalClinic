@@ -2,29 +2,35 @@
 import Animate from './Animate.astro';
 
 const cards = [
-  { title: 'Точна\nдіагностика', desc: 'Цифрові знімки та сканування допомагають спланувати лікування.', bg: 'bg-primary-light', img: '/advantage-dental-tool.webp', size: 'text-[1.6rem] md:text-[2rem]' },
-  { title: 'Уважні\nлікарі', desc: 'Вислухаємо ваші побажання та пояснимо кожне призначення.', bg: 'bg-secondary-light', img: '/advantage-dentist.webp', size: 'text-[1.6rem] md:text-[2rem]' },
-  { title: 'Зрозуміла\nвартість', desc: 'Ви бачите кошторис і погоджуєте його до початку лікування.', bg: 'bg-surface-container', img: '/advantage-affordable-care.webp', size: 'text-xl md:text-2xl' },
-  { title: 'Оплата\nпоетапно', desc: 'Обговоримо оплату відповідно до етапів вашого плану.', bg: 'bg-surface-container-high', img: '/advantage-payment-card.webp', size: 'text-xl md:text-2xl' },
-  { title: 'Простий\nзапис', desc: 'Залиште номер — узгодимо зручний час консультації.', bg: 'bg-primary/10', img: '/advantage-appointment-phone.webp', size: 'text-[1.6rem] md:text-[2rem]' },
-  { title: 'Ваш\nкомфорт', desc: 'Розкажіть, якщо хвилюєтеся. Домовимося про комфортний темп.', bg: 'bg-surface-container-low', img: '/advantage-clinic-room.webp', size: 'text-[1.6rem] md:text-[2rem]' },
+  { title: 'Точна цифрова діагностика', desc: '3D-сканування та цифрові знімки для безпомилкового планування кожного кроку.', img: '/advantage-dental-tool.webp' },
+  { title: 'Уважні профільні лікарі', desc: 'Вислухаємо побажання, спокійно розберемо страхи та відповімо на всі питання.', img: '/advantage-dentist.webp' },
+  { title: 'Прозора та фіксована вартість', desc: 'Письмовий кошторис без прихованих платежів, затверджений перед початком.', img: '/advantage-affordable-care.webp' },
+  { title: 'Поетапна зручна оплата', desc: 'Оплачуйте послуги поетапно, відповідно до графіка проведених процедур.', img: '/advantage-payment-card.webp' },
+  { title: 'Швидкий та простий запис', desc: 'Підберемо найближчий зручний час та нагадаємо про візит заздалегідь.', img: '/advantage-appointment-phone.webp' },
+  { title: 'Комфорт і безболісність', desc: 'Сучасна анестезія, ергономічні крісла та можливість зробити паузу будь-якої миті.', img: '/advantage-clinic-room.webp' },
 ];
 ---
 
-<section class="section-gap bg-white">
+<section class="section-gap bg-white border-b border-slate-100">
   <div class="section-container">
-    <Animate>
-      <h2 class="heading-lg text-center mb-16">Щоб вам було спокійніше</h2>
-    </Animate>
-    <div class="grid grid-cols-2 md:grid-cols-2 gap-4 md:gap-5" data-stagger>
+    <div class="text-center max-w-2xl mx-auto mb-12 md:mb-16">
+      <Animate>
+        <span class="text-xs font-bold uppercase tracking-wider text-primary">Переваги клініки</span>
+        <h2 class="heading-lg text-slate-900 mt-2 mb-4">Щоб лікування було спокійним і передбачуваним</h2>
+        <p class="body-md text-slate-600">Все створено для того, щоб ви почувалися впевнено від першої хвилини візиту.</p>
+      </Animate>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6" data-stagger>
       {cards.map((card) => (
         <Animate stagger>
-          <div class:list={[card.bg, 'rounded-[2rem] p-7 md:p-9 flex flex-col justify-between relative overflow-hidden h-[200px] md:h-[220px]']}>
-            <div class="relative z-10">
-              <h3 class:list={[card.size, 'font-bold text-on-surface leading-tight mb-2 whitespace-pre-line']}>{card.title}</h3>
-              <p class="text-on-surface-variant text-sm leading-relaxed max-w-[260px]">{card.desc}</p>
+          <div class="h-full rounded-2xl border border-slate-200/80 bg-slate-50/50 p-6 md:p-7 flex flex-col justify-between hover:bg-white hover:shadow-md hover:border-slate-300 transition-all duration-200 group">
+            <div class="mb-6">
+              <h3 class="text-lg md:text-xl font-bold text-slate-900 tracking-tight mb-2.5 group-hover:text-primary transition-colors">{card.title}</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">{card.desc}</p>
             </div>
-            <img src={card.img} alt="" aria-hidden="true" class="absolute bottom-3 right-3 w-24 h-24 md:w-32 md:h-32 object-contain" />
+            <div class="flex justify-end">
+              <img src={card.img} alt="" aria-hidden="true" class="w-16 h-16 md:w-20 md:h-20 object-contain group-hover:scale-105 transition-transform duration-200" />
+            </div>
           </div>
         </Animate>
       ))}
