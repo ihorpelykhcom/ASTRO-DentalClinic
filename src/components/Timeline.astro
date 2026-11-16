@@ -2,54 +2,40 @@
 import Animate from './Animate.astro';
 
 const steps = [
-  { step: 1, title: 'Запис і знайомство', desc: 'Уточнюємо ваші скарги та підбираємо зручний час' },
-  { step: 2, title: 'Діагностика', desc: 'Огляд порожнини рота та цифровий 3D-знімок' },
-  { step: 3, title: 'Складання плану', desc: 'Пояснюємо варіанти та фіксуємо точну вартість' },
-  { step: 4, title: 'Лікування', desc: 'Комфортні процедури без болю за графіком' },
-  { step: 5, title: 'Результат і контроль', desc: 'Оцінка результату та рекомендації лікаря' },
+  { num: '01', title: 'Знайомство та запит' },
+  { num: '02', title: 'Огляд і діагностика' },
+  { num: '03', title: 'План і кошторис' },
+  { num: '04', title: 'Лікування поетапно' },
+  { num: '05', title: 'Рекомендації з догляду' },
+  { num: '06', title: 'Контрольні огляди' },
 ];
 ---
 
-<section class="section-gap bg-white border-b border-slate-100 overflow-hidden">
+<section class="section-gap bg-white overflow-hidden">
   <div class="section-container">
-    <div class="text-center max-w-2xl mx-auto mb-14 md:mb-16">
-      <Animate>
-        <span class="text-xs font-bold uppercase tracking-wider text-primary">Етапи взаємодії</span>
-        <h2 class="heading-lg text-slate-900 mt-2 mb-3">Як проходить ваше лікування</h2>
-        <p class="body-md text-slate-600">Кожен крок зрозумілий, узгоджений і заздалегідь спланований за часом.</p>
-      </Animate>
-    </div>
-
-    <!-- Desktop Stepper -->
-    <div class="hidden lg:grid grid-cols-5 gap-6 relative" data-stagger>
-      <div class="absolute top-7 left-10 right-10 h-0.5 bg-slate-200 -z-0" aria-hidden="true"></div>
-      {steps.map((item) => (
-        <Animate stagger>
-          <div class="relative z-10 flex flex-col items-center text-center">
-            <div class="w-14 h-14 rounded-2xl bg-white border-2 border-primary text-primary font-bold text-lg flex items-center justify-center shadow-sm mb-4">
-              {item.step}
+    <Animate>
+      <h2 class="heading-lg text-center mb-16">Від першого візиту до щоденного догляду</h2>
+    </Animate>
+    <div class="flex items-start gap-2 md:gap-4 overflow-x-auto pb-4 px-6 md:justify-center" style="scrollbar-width: none" data-stagger>
+      {steps.map((item, i) => (
+        <div class="flex items-center flex-shrink-0">
+          <Animate stagger>
+            <div class="flex flex-col items-center w-[90px] md:w-[110px]">
+              <div class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-white shadow-lg flex items-center justify-center text-primary mb-3">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                </svg>
+              </div>
+              <span class="text-primary font-bold text-sm md:text-base mb-1">{item.num}</span>
+              <span class="text-on-surface font-semibold text-xs md:text-sm text-center leading-tight">{item.title}</span>
             </div>
-            <h3 class="text-base font-bold text-slate-900 mb-1.5">{item.title}</h3>
-            <p class="text-xs text-slate-500 leading-relaxed max-w-[190px]">{item.desc}</p>
-          </div>
-        </Animate>
-      ))}
-    </div>
-
-    <!-- Mobile / Tablet Flow -->
-    <div class="lg:hidden flex flex-col gap-6" data-stagger>
-      {steps.map((item) => (
-        <Animate stagger>
-          <div class="flex items-start gap-4 p-4 rounded-xl border border-slate-200/80 bg-slate-50/50">
-            <div class="w-10 h-10 rounded-xl bg-white border border-primary text-primary font-bold text-base flex items-center justify-center flex-shrink-0 shadow-xs">
-              {item.step}
-            </div>
-            <div>
-              <h3 class="text-base font-bold text-slate-900 mb-0.5">{item.title}</h3>
-              <p class="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
-            </div>
-          </div>
-        </Animate>
+          </Animate>
+          {i < 5 && (
+            <svg class="w-5 h-5 md:w-6 md:h-6 text-primary flex-shrink-0 mx-1 md:mx-2 mt-[-30px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          )}
+        </div>
       ))}
     </div>
   </div>

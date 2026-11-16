@@ -1,26 +1,18 @@
 ---
 ---
 
-<header id="site-header" class="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-slate-200/70 transition-shadow duration-200">
-  <div class="max-w-7xl mx-auto flex items-center justify-between h-18 px-6 lg:px-8">
-    <a href="#" class="flex items-center gap-2 text-xl font-bold tracking-tight text-slate-900 active:scale-95 transition-transform duration-150">
-      <span class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white text-base">✦</span>
-      <span>DentalPro</span>
-    </a>
-    <nav class="hidden md:flex items-center gap-7">
-      <a href="#services" class="text-sm font-medium text-slate-600 hover:text-primary active:scale-95 transition-all">Послуги</a>
-      <a href="#about" class="text-sm font-medium text-slate-600 hover:text-primary active:scale-95 transition-all">Про клініку</a>
-      <a href="#doctors" class="text-sm font-medium text-slate-600 hover:text-primary active:scale-95 transition-all">Лікарі</a>
-      <a href="#reviews" class="text-sm font-medium text-slate-600 hover:text-primary active:scale-95 transition-all">Відгуки</a>
-      <a href="#contact" class="text-sm font-medium text-slate-600 hover:text-primary active:scale-95 transition-all">Контакти</a>
+<header id="site-header" class="fixed left-3 right-3 md:right-5 md:left-5 bg-white/90 backdrop-blur-md z-50 rounded-[2rem] transition-all duration-300 top-3 md:top-5">
+  <div class="max-w-5xl mx-auto flex items-center justify-between h-20 px-6">
+    <a href="#" class="text-2xl font-bold text-primary">DentalPro</a>
+    <nav class="hidden md:flex items-center gap-8">
+      <a href="#services" class="text-on-surface-variant hover:text-primary transition-colors font-medium">Послуги</a>
+      <a href="#about" class="text-on-surface-variant hover:text-primary transition-colors font-medium">Про клініку</a>
+      <a href="#doctors" class="text-on-surface-variant hover:text-primary transition-colors font-medium">Лікарі</a>
+      <a href="#reviews" class="text-on-surface-variant hover:text-primary transition-colors font-medium">Відгуки</a>
+      <a href="#contact" class="text-on-surface-variant hover:text-primary transition-colors font-medium">Контакти</a>
     </nav>
-    <div class="hidden md:flex items-center gap-3">
-      <a href="tel:+380500000000" class="text-sm font-semibold text-slate-700 hover:text-primary px-3 py-2 transition-colors">
-        +38 (050) 000-00-00
-      </a>
-      <a href="#contact" class="btn-primary !py-2.5 !px-5 !text-sm">Записатися</a>
-    </div>
-    <button id="mobile-menu-btn" aria-label="Меню навігації" aria-expanded="false" class="md:hidden p-2 text-slate-700 hover:text-primary rounded-lg active:scale-90 transition-transform">
+    <a href="#contact" class="btn-primary hidden md:inline-flex">Записатися</a>
+    <button id="mobile-menu-btn" class="md:hidden p-2">
       <svg id="icon-menu" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
       </svg>
@@ -29,54 +21,46 @@
       </svg>
     </button>
   </div>
-  <div id="mobile-menu" class="md:hidden hidden border-t border-slate-100 bg-white/95 backdrop-blur-xl px-6 py-5 shadow-lg">
+  <div id="mobile-menu" class="md:hidden hidden bg-surface px-6 py-4">
     <nav class="flex flex-col gap-4">
-      <a href="#services" class="mobile-link text-base font-medium text-slate-700 hover:text-primary transition-colors py-1">Послуги</a>
-      <a href="#about" class="mobile-link text-base font-medium text-slate-700 hover:text-primary transition-colors py-1">Про клініку</a>
-      <a href="#doctors" class="mobile-link text-base font-medium text-slate-700 hover:text-primary transition-colors py-1">Лікарі</a>
-      <a href="#reviews" class="mobile-link text-base font-medium text-slate-700 hover:text-primary transition-colors py-1">Відгуки</a>
-      <a href="#contact" class="mobile-link text-base font-medium text-slate-700 hover:text-primary transition-colors py-1">Контакти</a>
-      <div class="pt-3 border-t border-slate-100 flex flex-col gap-3">
-        <a href="tel:+380500000000" class="text-sm font-semibold text-slate-700 text-center py-2">
-          +38 (050) 000-00-00
-        </a>
-        <a href="#contact" class="mobile-link btn-primary text-center">Записатися</a>
-      </div>
+      <a href="#services" class="mobile-link text-on-surface-variant hover:text-primary transition-colors font-medium">Послуги</a>
+      <a href="#about" class="mobile-link text-on-surface-variant hover:text-primary transition-colors font-medium">Про клініку</a>
+      <a href="#doctors" class="mobile-link text-on-surface-variant hover:text-primary transition-colors font-medium">Лікарі</a>
+      <a href="#reviews" class="mobile-link text-on-surface-variant hover:text-primary transition-colors font-medium">Відгуки</a>
+      <a href="#contact" class="mobile-link btn-primary text-center">Записатися</a>
     </nav>
   </div>
 </header>
 
 <script>
-  const header = document.getElementById('site-header');
-  const btn = document.getElementById('mobile-menu-btn');
-  const menu = document.getElementById('mobile-menu');
-  const iconMenu = document.getElementById('icon-menu');
-  const iconClose = document.getElementById('icon-close');
+  const header = document.getElementById('site-header')!;
+  const btn = document.getElementById('mobile-menu-btn')!;
+  const menu = document.getElementById('mobile-menu')!;
+  const iconMenu = document.getElementById('icon-menu')!;
+  const iconClose = document.getElementById('icon-close')!;
   let open = false;
 
-  btn?.addEventListener('click', () => {
+  btn.addEventListener('click', () => {
     open = !open;
-    btn.setAttribute('aria-expanded', String(open));
-    menu?.classList.toggle('hidden', !open);
-    iconMenu?.classList.toggle('hidden', open);
-    iconClose?.classList.toggle('hidden', !open);
+    menu.classList.toggle('hidden', !open);
+    iconMenu.classList.toggle('hidden', open);
+    iconClose.classList.toggle('hidden', !open);
   });
 
   document.querySelectorAll('.mobile-link').forEach((link) => {
     link.addEventListener('click', () => {
       open = false;
-      btn?.setAttribute('aria-expanded', 'false');
-      menu?.classList.add('hidden');
-      iconMenu?.classList.remove('hidden');
-      iconClose?.classList.add('hidden');
+      menu.classList.add('hidden');
+      iconMenu.classList.remove('hidden');
+      iconClose.classList.add('hidden');
     });
   });
 
   window.addEventListener('scroll', () => {
-    if (window.scrollY > 20) {
-      header?.classList.add('shadow-sm');
-    } else {
-      header?.classList.remove('shadow-sm');
-    }
-  }, { passive: true });
+    const scrolled = window.scrollY > 50;
+    header.classList.toggle('top-0', scrolled);
+    header.classList.toggle('md:top-0', scrolled);
+    header.classList.toggle('top-3', !scrolled);
+    header.classList.toggle('md:top-5', !scrolled);
+  });
 </script>

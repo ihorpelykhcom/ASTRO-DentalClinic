@@ -1,76 +1,42 @@
 ---
 import Animate from './Animate.astro';
-
-const doctors = [
-  {
-    name: 'Олена Коваленко',
-    spec: 'Головний лікар, терапевт',
-    exp: 'Досвід 14 років',
-    focus: 'Естетична реставрація та лікування під мікроскопом',
-    img: '/doc-1-new.webp'
-  },
-  {
-    name: 'Ірина Мельник',
-    spec: 'Хірург-імплантолог',
-    exp: 'Досвід 11 років',
-    focus: 'Дентальна імплантація та кісткова пластика будь-якої складності',
-    img: '/doc-2-new.webp'
-  },
-  {
-    name: 'Анна Бондаренко',
-    spec: 'Ортодонт',
-    exp: 'Досвід 9 років',
-    focus: 'Виправлення прикусу елайнерами та брекет-системами',
-    img: '/doc-3-new.webp'
-  },
-];
 ---
 
-<section id="doctors" class="section-gap bg-slate-50/60 border-b border-slate-100">
-  <div class="section-container">
-    <div class="text-center max-w-2xl mx-auto mb-12 md:mb-16">
+<section id="doctors" class="relative">
+  <div class="relative z-10 -mt-20">
+    <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full block" preserveAspectRatio="none">
+      <path d="M0,80 L1440,80 L1440,40 C1260,60 1080,20 720,40 C360,60 180,30 0,40 Z" fill="#f5dde0"/>
+      <path d="M0,40 C180,30 360,60 720,40 C1080,20 1260,60 1440,40 L1440,0 L0,0 Z" fill="white"/>
+    </svg>
+  </div>
+  <div class="bg-[#f5dde0]">
+    <div class="section-container pt-10 pb-8 md:pt-10 md:pb-8">
       <Animate>
-        <span class="text-xs font-bold uppercase tracking-wider text-primary">Команда експертів</span>
-        <h2 class="heading-lg text-slate-900 mt-2 mb-3">Лікарі, яким ви довіряєте своє здоров'я</h2>
-        <p class="body-md text-slate-600">
-          Постійно підвищують кваліфікацію в Європі та діють суворо за міжнародними медичними протоколами.
-        </p>
+        <h2 class="heading-lg text-center mb-16">Лікарі, з якими ви плануєте лікування</h2>
       </Animate>
-    </div>
-
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8" data-stagger>
-      {doctors.map((doc) => (
-        <Animate stagger>
-          <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-md hover:border-slate-300 transition-all duration-200 flex flex-col justify-between h-full group">
-            <div>
-              <div class="overflow-hidden aspect-square bg-slate-100">
-                <img
-                  src={doc.img}
-                  alt={doc.name}
-                  class="w-full h-full object-cover object-top group-hover:scale-102 transition-transform duration-300 flex-shrink-0"
-                  loading="lazy"
-                />
-              </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8" data-stagger>
+        {[
+          { name: 'Олена Коваленко', spec: 'Стоматолог-терапевт', img: '/doc-1-new.webp' },
+          { name: 'Ірина Мельник', spec: 'Хірург-імплантолог', img: '/doc-2-new.webp' },
+          { name: 'Анна Бондаренко', spec: 'Ортодонт', img: '/doc-3-new.webp' },
+        ].map((doc) => (
+          <Animate stagger>
+            <div class="bg-white overflow-hidden rounded-3xl shadow-lg hover:shadow-xl transition-all">
+              <img src={doc.img} alt={doc.name} class="w-full aspect-square object-cover" />
               <div class="p-6">
-                <div class="flex items-center justify-between gap-2 mb-2">
-                  <span class="inline-block px-2.5 py-1 bg-sky-50 text-primary border border-sky-100 rounded-lg text-xs font-semibold">
-                    {doc.spec}
-                  </span>
-                  <span class="text-xs text-slate-500 font-medium">{doc.exp}</span>
-                </div>
-                <h3 class="text-xl font-bold text-slate-900 mb-2">{doc.name}</h3>
-                <p class="text-slate-600 text-sm leading-relaxed">{doc.focus}</p>
+                <h3 class="heading-md">{doc.name}</h3>
+                <span class="inline-block mt-2 px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium">{doc.spec}</span>
               </div>
             </div>
-            <div class="px-6 pb-6 pt-2 border-t border-slate-50">
-              <a href="#contact" class="text-sm font-semibold text-primary hover:text-primary-dark transition-colors inline-flex items-center gap-1 active:translate-x-0.5">
-                Записатися до лікаря
-                <span aria-hidden="true">&rarr;</span>
-              </a>
-            </div>
-          </div>
-        </Animate>
-      ))}
+          </Animate>
+        ))}
+      </div>
     </div>
+  </div>
+  <div class="relative z-10 -mb-20">
+    <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full block" preserveAspectRatio="none">
+      <path d="M0,0 L1440,0 L1440,40 C1260,20 1080,60 720,40 C360,20 180,50 0,40 Z" fill="#f5dde0"/>
+      <path d="M0,40 C180,50 360,20 720,40 C1080,60 1260,20 1440,40 L1440,80 L0,80 Z" fill="white"/>
+    </svg>
   </div>
 </section>
