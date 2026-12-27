@@ -2,47 +2,52 @@
 import Animate from './Animate.astro';
 
 const services = [
-  { title: 'Відбілювання зубів', desc: 'Хочете світліший відтінок зубів? На огляді визначимо, чи підходить вам відбілювання.', price: 'Від 2 999 грн' },
-  { title: 'Імплантація зубів', desc: 'Відновлення втраченого зуба: від діагностики й планування до встановлення коронки.', price: 'Від 19 999 грн' },
-  { title: 'Ортодонтія', desc: 'Вирівнювання зубів брекетами або елайнерами. Метод і строки визначає ортодонт.', price: 'Від 34 999 грн' },
-  { title: 'Лікування каналів', desc: 'Лікування кореневих каналів, коли потрібно зберегти зуб і усунути джерело запалення.', price: 'Від 7 999 грн' },
-  { title: 'Коронки та реставрації', desc: 'Відновлення форми та функції пошкодженого зуба з підбором матеріалу й відтінку.', price: 'Від 8 999 грн' },
-  { title: 'Допомога при зубному болю', desc: 'Зателефонуйте та опишіть симптоми. Адміністратор уточнить найближчий доступний час.', price: 'Від 1 499 грн' },
+  { title: 'Відбілювання зубів', desc: 'Хочете світліший відтінок зубів? На огляді визначимо, чи підходить вам відбілювання.', price: 'Від 2 999 грн', icon: 'M12 3v1m0 16v1m8.66-9h-1M4.34 12h-1m14.07-6.07l-.71.71M6.34 17.66l-.71.71m12.73 0l-.71-.71M6.34 6.34l-.71-.71M16 12a4 4 0 11-8 0 4 4 0 018 0z' },
+  { title: 'Імплантація зубів', desc: 'Відновлення втраченого зуба: від діагностики й планування до встановлення коронки.', price: 'Від 19 999 грн', icon: 'M12 2l3 6 6 .75-4.5 4.25 1 6.25L12 16l-5.5 3.25 1-6.25L3 8.75 9 8l3-6z' },
+  { title: 'Ортодонтія', desc: 'Вирівнювання зубів брекетами або елайнерами. Метод і строки визначає ортодонт.', price: 'Від 34 999 грн', icon: 'M4 12h16M4 12a8 8 0 0116 0M4 12a8 8 0 0016 0' },
+  { title: 'Лікування каналів', desc: 'Лікування кореневих каналів, коли потрібно зберегти зуб і усунути джерело запалення.', price: 'Від 7 999 грн', icon: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z' },
+  { title: 'Коронки та реставрації', desc: 'Відновлення форми та функції пошкодженого зуба з підбором матеріалу й відтінку.', price: 'Від 8 999 грн', icon: 'M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10' },
+  { title: 'Допомога при зубному болю', desc: 'Зателефонуйте та опишіть симптоми. Адміністратор уточнить найближчий доступний час.', price: 'Від 1 499 грн', icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z' },
 ];
 ---
 
 <section id="services" class="relative">
-  <div class="relative z-10 -mt-20">
+  <div class="relative z-10 -mt-12 md:-mt-20">
     <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full block" preserveAspectRatio="none">
       <path d="M0,80 L1440,80 L1440,40 C1260,60 1080,20 720,40 C360,60 180,30 0,40 Z" fill="#e8f5dc"/>
       <path d="M0,40 C180,30 360,60 720,40 C1080,20 1260,60 1440,40 L1440,0 L0,0 Z" fill="white"/>
     </svg>
   </div>
   <div class="bg-[#e8f5dc]">
-    <div class="section-container pt-10 pb-8 md:pt-10 md:pb-8">
+    <div class="section-container py-10 md:py-16">
       <Animate>
-        <h2 class="heading-lg">Стоматологічні послуги</h2>
-        <p class="body-md mt-4">Оберіть напрям або почніть із консультації. Наведені ціни — приклад для демосайту; обсяг і вартість лікування визначають після огляду.</p>
+        <div class="max-w-2xl mb-10 md:mb-12">
+          <h2 class="heading-lg">Стоматологічні послуги</h2>
+          <p class="body-md mt-3">Оберіть напрям або почніть із консультації. Наведені ціни — приклад для демосайту; обсяг і вартість лікування визначають після огляду.</p>
+        </div>
       </Animate>
-    </div>
-    <div class="flex gap-6 overflow-x-auto overflow-y-hidden scroll-smooth snap-x snap-mandatory pl-6 lg:pl-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))] pr-6 pb-4" style="scrollbar-width: none">
-      {services.map((service, i) => (
-        <Animate delay={i * 0.1}>
-          <div class="snap-center flex-shrink-0 w-[300px] bg-white p-8 rounded-3xl shadow-lg hover:shadow-xl transition-all hover:-translate-y-1">
-            <div class="w-14 h-14 bg-primary rounded-2xl flex items-center justify-center mb-5">
-              <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-stagger>
+        {services.map((service) => (
+          <Animate stagger>
+            <div class="h-full flex flex-col bg-white p-7 rounded-3xl shadow-sm border border-black/5 hover:shadow-lg transition-all hover:-translate-y-1">
+              <div class="w-12 h-12 bg-primary rounded-2xl flex items-center justify-center mb-5 shrink-0">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={service.icon} />
+                </svg>
+              </div>
+              <h3 class="heading-md mb-2">{service.title}</h3>
+              <p class="body-md text-[15px] mb-5">{service.desc}</p>
+              <div class="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                <p class="text-primary font-bold whitespace-nowrap">{service.price}</p>
+                <a href="#contact" class="text-sm font-semibold text-primary hover:underline underline-offset-4 whitespace-nowrap">Детальніше</a>
+              </div>
             </div>
-            <h3 class="heading-md mb-2">{service.title}</h3>
-            <p class="body-md mb-4">{service.desc}</p>
-            <p class="text-primary font-semibold">{service.price}</p>
-            <a href="#contact" class="inline-block mt-4 text-sm font-semibold text-primary underline underline-offset-4">Обговорити на консультації</a>
-          </div>
-        </Animate>
-      ))}
-      <div class="flex-shrink-0 w-6"></div>
+          </Animate>
+        ))}
+      </div>
     </div>
   </div>
-  <div class="relative z-10 -mb-20">
+  <div class="relative z-10 -mb-12 md:-mb-20">
     <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full block" preserveAspectRatio="none">
       <path d="M0,0 L1440,0 L1440,40 C1260,20 1080,60 720,40 C360,20 180,50 0,40 Z" fill="#e8f5dc"/>
       <path d="M0,40 C180,50 360,20 720,40 C1080,60 1260,20 1440,40 L1440,80 L0,80 Z" fill="white"/>

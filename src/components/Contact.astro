@@ -3,18 +3,18 @@ import Animate from './Animate.astro';
 ---
 
 <section id="contact" class="relative">
-  <div class="relative z-10 -mt-20">
+  <div class="relative z-10 -mt-12 md:-mt-20">
     <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full block" preserveAspectRatio="none">
       <path d="M0,80 L1440,80 L1440,40 C1260,60 1080,20 720,40 C360,60 180,30 0,40 Z" fill="#d1e4ee"/>
       <path d="M0,40 C180,30 360,60 720,40 C1080,20 1260,60 1440,40 L1440,0 L0,0 Z" fill="white"/>
     </svg>
   </div>
   <div class="bg-[#d1e4ee]">
-    <div class="section-container pt-10 pb-8 md:pt-10 md:pb-8">
-      <div class="grid md:grid-cols-2 gap-16">
+    <div class="section-container py-12 md:py-20">
+      <div class="grid md:grid-cols-2 gap-12 lg:gap-16 items-start">
         <Animate direction="left">
           <div>
-            <h2 class="heading-lg mb-6">Заплануйте перший візит</h2>
+            <h2 class="heading-lg mb-5">Заплануйте перший візит</h2>
             <p class="body-lg mb-8">Залиште ім’я та номер телефону. Адміністратор уточнить ваш запит, допоможе обрати спеціаліста й погодить час прийому.</p>
             <div class="space-y-6">
               {[
@@ -23,7 +23,7 @@ import Animate from './Animate.astro';
                 { label: 'Години роботи', value: 'Пн–Пт 08:00–18:00 · Сб 09:00–15:00', icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z' },
               ].map((item) => (
                 <div class="flex items-start gap-4">
-                  <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center flex-shrink-0">
+                  <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center flex-shrink-0 shadow-sm">
                     <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={item.icon} />
                     </svg>
@@ -37,19 +37,19 @@ import Animate from './Animate.astro';
             </div>
           </div>
         </Animate>
-        <div class="bg-white p-8 rounded-3xl shadow-lg">
-          <form class="space-y-5" onSubmit="return false">
+        <div class="bg-white p-7 md:p-8 rounded-3xl shadow-md">
+          <form id="booking-form" class="space-y-5" novalidate>
             <div>
-              <label class="block text-sm font-semibold text-on-surface mb-2">Як до вас звертатися</label>
-              <input type="text" class="w-full px-5 py-4 rounded-2xl border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all bg-surface" placeholder="Ваше ім’я" />
+              <label for="booking-name" class="block text-sm font-semibold text-on-surface mb-2">Як до вас звертатися</label>
+              <input id="booking-name" type="text" required class="w-full px-5 py-3.5 rounded-2xl border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all bg-surface/60" placeholder="Ваше ім’я" />
             </div>
             <div>
-              <label class="block text-sm font-semibold text-on-surface mb-2">Номер для зв’язку</label>
-              <input type="tel" class="w-full px-5 py-4 rounded-2xl border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all bg-surface" placeholder="+38 (050) 000-00-00" />
+              <label for="booking-phone" class="block text-sm font-semibold text-on-surface mb-2">Номер для зв’язку</label>
+              <input id="booking-phone" type="tel" required class="w-full px-5 py-3.5 rounded-2xl border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all bg-surface/60" placeholder="+38 (050) 000-00-00" />
             </div>
             <div>
-              <label class="block text-sm font-semibold text-on-surface mb-2">Що вас цікавить? (необов’язково)</label>
-              <select class="w-full px-5 py-4 rounded-2xl border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all bg-surface">
+              <label for="booking-service" class="block text-sm font-semibold text-on-surface mb-2">Що вас цікавить? (необов’язково)</label>
+              <select id="booking-service" class="w-full px-5 py-3.5 rounded-2xl border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all bg-surface/60">
                 <option>Консультація — допоможіть визначитися</option>
                 <option>Відбілювання зубів</option>
                 <option>Імплантація зубів</option>
@@ -60,10 +60,58 @@ import Animate from './Animate.astro';
               </select>
             </div>
             <button type="submit" class="btn-primary w-full">Узгодити час консультації</button>
-            <p class="text-xs text-on-surface-variant">Це демоформа: введені дані нікуди не надсилаються. У робочій версії адміністратор підтвердить запис після звернення.</p>
+            <p id="booking-error" class="hidden text-xs font-medium text-rose-600" role="alert"></p>
+            <p class="text-xs text-on-surface-variant">Це демоформа: введені дані нікуди не надсилаються.</p>
           </form>
+
+          <div id="booking-success" class="hidden text-center py-6 space-y-4" aria-live="polite">
+            <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-on-surface">Заявку успішно надіслано</h3>
+            <p id="booking-summary" class="text-sm text-on-surface-variant max-w-sm mx-auto"></p>
+            <button id="booking-reset" type="button" class="btn-secondary text-sm px-6 py-3">Надіслати ще одну</button>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
+
+<script>
+  const form = document.getElementById('booking-form') as HTMLFormElement | null;
+  const success = document.getElementById('booking-success');
+  const summary = document.getElementById('booking-summary');
+  const errorBox = document.getElementById('booking-error');
+  const resetBtn = document.getElementById('booking-reset');
+  const nameInput = document.getElementById('booking-name') as HTMLInputElement | null;
+  const phoneInput = document.getElementById('booking-phone') as HTMLInputElement | null;
+  const serviceSelect = document.getElementById('booking-service') as HTMLSelectElement | null;
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = nameInput?.value.trim() ?? '';
+    const phone = phoneInput?.value.trim() ?? '';
+    if (!name || phone.length < 7) {
+      if (errorBox) {
+        errorBox.textContent = 'Будь ласка, вкажіть ім’я та коректний номер телефону.';
+        errorBox.classList.remove('hidden');
+      }
+      return;
+    }
+    errorBox?.classList.add('hidden');
+    if (summary) {
+      summary.textContent = `Дякуємо, ${name}! Демо-запит на «${serviceSelect?.value ?? 'Консультація'}» зафіксовано (реальні дані нікуди не передано).`;
+    }
+    form.classList.add('hidden');
+    success?.classList.remove('hidden');
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    form?.reset();
+    success?.classList.add('hidden');
+    form?.classList.remove('hidden');
+  });
+</script>

@@ -2,30 +2,37 @@
 import Animate from './Animate.astro';
 ---
 
-<section class="relative pt-28 pb-12 md:pt-40 md:pb-24 bg-white overflow-hidden">
-  <div class="hidden md:block absolute top-0 right-0 text-[20rem] leading-none opacity-10 pointer-events-none z-0">🦷</div>
+<section class="relative pt-28 pb-12 md:pt-36 md:pb-20 bg-white overflow-hidden">
   <div class="section-container relative z-10">
-    <div class="grid md:grid-cols-2 gap-8 md:gap-16 items-center">
+    <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
       <div class="relative order-2 md:order-1">
         <Animate>
-          <h1 class="text-[2.5rem] md:text-headline-xl leading-[1.05] font-bold mb-5">
-            Стоматологія,<br class="hidden md:block" /> де вам{' '}
+          <h1 class="text-[2.25rem] sm:text-[2.75rem] lg:text-[3.75rem] leading-[1.06] tracking-[-0.025em] font-bold text-on-surface mb-5">
+            Стоматологія,<br class="hidden sm:block" /> де вам{' '}
             <span class="text-primary">усе пояснять</span>
           </h1>
         </Animate>
-        <Animate delay={0.15}>
-          <p class="text-base md:text-body-lg mb-6 md:mb-8 max-w-md text-on-surface-variant">DentalPro — стоматологія, де пояснюють кожен крок. Допоможемо розібратися зі станом зубів, обрати лікування та спланувати витрати.</p>
+        <Animate delay={0.12}>
+          <p class="text-base md:text-lg leading-relaxed mb-7 md:mb-8 max-w-lg text-on-surface-variant">
+            DentalPro — стоматологія, де пояснюють кожен крок. Допоможемо розібратися зі станом зубів, обрати лікування та спланувати витрати.
+          </p>
         </Animate>
-        <Animate delay={0.3}>
-          <div class="flex flex-col sm:flex-row gap-3 md:gap-4">
-            <a href="#contact" class="btn-primary text-sm md:text-base text-center">Записатися на консультацію</a>
-            <a href="#services" class="btn-secondary text-sm md:text-base text-center">Переглянути послуги</a>
+        <Animate delay={0.22}>
+          <div class="flex flex-col sm:flex-row flex-wrap gap-3 md:gap-4">
+            <a href="#contact" class="btn-primary text-sm md:text-base text-center whitespace-nowrap">Записатися на прийом</a>
+            <a href="#services" class="btn-secondary text-sm md:text-base text-center whitespace-nowrap">Наші послуги</a>
           </div>
         </Animate>
       </div>
-      <div class="relative flex justify-center md:justify-end order-1 md:order-2 -mx-6 md:mx-0">
+      <div class="relative flex justify-center md:justify-end order-1 md:order-2">
         <Animate direction="right">
-          <img src="/img-hero.png" alt="Ілюстрація для головного екрана DentalPro" class="relative w-[280px] sm:w-[380px] md:w-full md:max-w-[580px] object-contain" />
+          <img
+            src="/img-hero.webp"
+            alt="Ілюстрація здорового зуба DentalPro"
+            width="580"
+            height="580"
+            class="relative w-[260px] sm:w-[340px] md:w-full md:max-w-[520px] h-auto object-contain"
+          />
         </Animate>
       </div>
     </div>

@@ -21,6 +21,15 @@ const { title } = Astro.props;
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="uk_UA" />
     <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Dentist',
+      name: 'DentalPro',
+      description: 'Стоматологія зі зрозумілим планом лікування: консультації, відбілювання, імплантація, ортодонтія та лікування каналів.',
+      openingHours: ['Mo-Fr 08:00-18:00', 'Sa 09:00-15:00'],
+      priceRange: '₴₴',
+      availableLanguage: 'uk',
+    })} />
     <title>{title}</title>
   </head>
   <body>

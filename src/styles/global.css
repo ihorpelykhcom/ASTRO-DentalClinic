@@ -78,16 +78,17 @@
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center px-8 py-4 rounded-full font-semibold text-white;
+    @apply inline-flex items-center justify-center px-6 py-3.5 md:px-7 md:py-4 rounded-full font-semibold text-white whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2;
     background: var(--color-primary);
-    box-shadow: 0 4px 14px rgba(1, 133, 228, 0.3);
+    box-shadow: 0 4px 14px rgba(1, 133, 228, 0.28);
     transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out), background-color 160ms var(--ease-out);
   }
 
   @media (hover: hover) and (pointer: fine) {
     .btn-primary:hover {
+      background: var(--color-primary-dark);
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(1, 133, 228, 0.4);
+      box-shadow: 0 6px 20px rgba(1, 133, 228, 0.36);
     }
   }
 
@@ -96,7 +97,7 @@
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center px-8 py-4 rounded-full font-semibold border-2;
+    @apply inline-flex items-center justify-center px-6 py-3.5 md:px-7 md:py-4 rounded-full font-semibold border-2 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2;
     border-color: var(--color-primary);
     color: var(--color-primary);
     transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out), color 160ms var(--ease-out);
