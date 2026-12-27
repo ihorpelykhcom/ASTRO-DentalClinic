@@ -1,14 +1,10 @@
 ---
 import Animate from './Animate.astro';
+import WaveDivider from './WaveDivider.astro';
 ---
 
-<section id="contact" class="relative">
-  <div class="relative z-10 -mt-12 md:-mt-20">
-    <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full block" preserveAspectRatio="none">
-      <path d="M0,80 L1440,80 L1440,40 C1260,60 1080,20 720,40 C360,60 180,30 0,40 Z" fill="#d1e4ee"/>
-      <path d="M0,40 C180,30 360,60 720,40 C1080,20 1260,60 1440,40 L1440,0 L0,0 Z" fill="white"/>
-    </svg>
-  </div>
+<section id="contact" class="relative bg-[#d1e4ee]">
+  <WaveDivider topColor="#ffffff" bottomColor="#d1e4ee" />
   <div class="bg-[#d1e4ee]">
     <div class="section-container py-12 md:py-20">
       <div class="grid md:grid-cols-2 gap-12 lg:gap-16 items-start">

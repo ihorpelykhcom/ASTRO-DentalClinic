@@ -1,5 +1,6 @@
 ---
 import Animate from './Animate.astro';
+import WaveDivider from './WaveDivider.astro';
 
 const faqs = [
   {
@@ -29,8 +30,8 @@ const faqs = [
 ];
 ---
 
-<section class="section-gap bg-slate-50/60 border-b border-slate-100">
-  <div class="section-container">
+<section class="relative bg-[#eef4f8]">
+  <div class="section-container py-14 md:py-20">
     <div class="text-center max-w-2xl mx-auto mb-12 md:mb-16">
       <Animate>
         <span class="text-xs font-bold uppercase tracking-wider text-primary">Відповіді на запитання</span>
@@ -70,6 +71,7 @@ const faqs = [
       ))}
     </div>
   </div>
+  <WaveDivider topColor="#eef4f8" bottomColor="#ffffff" />
 </section>
 
 <style>

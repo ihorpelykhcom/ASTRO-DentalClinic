@@ -1,0 +1,30 @@
+---
+interface Props {
+  topColor: string;
+  bottomColor: string;
+  flip?: boolean;
+}
+
+const { topColor, bottomColor, flip = false } = Astro.props;
+const pathTop = flip
+  ? 'M0,0 L1440,0 L1440,40 C1260,20 1080,60 720,40 C360,20 180,50 0,40 Z'
+  : 'M0,0 L1440,0 L1440,40 C1260,60 1080,20 720,40 C360,60 180,30 0,40 Z';
+const pathBottom = flip
+  ? 'M0,40 C180,50 360,20 720,40 C1080,60 1260,20 1440,40 L1440,80 L0,80 Z'
+  : 'M0,40 C180,30 360,60 720,40 C1080,20 1260,60 1440,40 L1440,80 L0,80 Z';
+---
+
+<div class="relative z-10 w-full leading-none overflow-hidden" style={`background-color: ${bottomColor};`} aria-hidden="true">
+  <svg
+    viewBox="0 0 1440 80"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    class="w-full h-[44px] md:h-[68px] block -my-[2px]"
+    preserveAspectRatio="none"
+    shape-rendering="geometricPrecision"
+  >
+    <rect x="0" y="0" width="1440" height="80" fill={bottomColor} />
+    <path d={pathTop} fill={topColor} />
+    <path d={pathBottom} fill={bottomColor} />
+  </svg>
+</div>

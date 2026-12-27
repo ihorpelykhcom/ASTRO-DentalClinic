@@ -1,16 +1,12 @@
 ---
 import Animate from './Animate.astro';
+import WaveDivider from './WaveDivider.astro';
 ---
 
-<section id="about" class="relative">
-  <div class="relative z-10 -mt-20">
-    <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full block" preserveAspectRatio="none">
-      <path d="M0,80 L1440,80 L1440,40 C1260,60 1080,20 720,40 C360,60 180,30 0,40 Z" fill="#e8e0f5"/>
-      <path d="M0,40 C180,30 360,60 720,40 C1080,20 1260,60 1440,40 L1440,0 L0,0 Z" fill="white"/>
-    </svg>
-  </div>
+<section id="about" class="relative bg-[#e8e0f5]">
+  <WaveDivider topColor="#ffffff" bottomColor="#e8e0f5" />
   <div class="bg-[#e8e0f5]">
-    <div class="section-container pt-10 pb-8 md:pt-10 md:pb-8">
+    <div class="section-container py-12 md:py-16">
       <div class="grid md:grid-cols-2 gap-16 items-center">
         <Animate direction="left">
           <div>
@@ -37,10 +33,5 @@ import Animate from './Animate.astro';
       </div>
     </div>
   </div>
-  <div class="relative z-10 -mb-20">
-    <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full block" preserveAspectRatio="none">
-      <path d="M0,0 L1440,0 L1440,40 C1260,20 1080,60 720,40 C360,20 180,50 0,40 Z" fill="#e8e0f5"/>
-      <path d="M0,40 C180,50 360,20 720,40 C1080,60 1260,20 1440,40 L1440,80 L0,80 Z" fill="white"/>
-    </svg>
-  </div>
+  <WaveDivider topColor="#e8e0f5" bottomColor="#ffffff" flip />
 </section>

@@ -1,5 +1,6 @@
 ---
 import Animate from './Animate.astro';
+import WaveDivider from './WaveDivider.astro';
 
 const services = [
   { title: 'Відбілювання зубів', desc: 'Хочете світліший відтінок зубів? На огляді визначимо, чи підходить вам відбілювання.', price: 'Від 2 999 грн', icon: 'M12 3v1m0 16v1m8.66-9h-1M4.34 12h-1m14.07-6.07l-.71.71M6.34 17.66l-.71.71m12.73 0l-.71-.71M6.34 6.34l-.71-.71M16 12a4 4 0 11-8 0 4 4 0 018 0z' },
@@ -11,15 +12,10 @@ const services = [
 ];
 ---
 
-<section id="services" class="relative">
-  <div class="relative z-10 -mt-12 md:-mt-20">
-    <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full block" preserveAspectRatio="none">
-      <path d="M0,80 L1440,80 L1440,40 C1260,60 1080,20 720,40 C360,60 180,30 0,40 Z" fill="#e8f5dc"/>
-      <path d="M0,40 C180,30 360,60 720,40 C1080,20 1260,60 1440,40 L1440,0 L0,0 Z" fill="white"/>
-    </svg>
-  </div>
+<section id="services" class="relative bg-[#e8f5dc]">
+  <WaveDivider topColor="#ffffff" bottomColor="#e8f5dc" />
   <div class="bg-[#e8f5dc]">
-    <div class="section-container py-10 md:py-16">
+    <div class="section-container py-12 md:py-16">
       <Animate>
         <div class="max-w-2xl mb-10 md:mb-12">
           <h2 class="heading-lg">Стоматологічні послуги</h2>
@@ -47,10 +43,5 @@ const services = [
       </div>
     </div>
   </div>
-  <div class="relative z-10 -mb-12 md:-mb-20">
-    <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full block" preserveAspectRatio="none">
-      <path d="M0,0 L1440,0 L1440,40 C1260,20 1080,60 720,40 C360,20 180,50 0,40 Z" fill="#e8f5dc"/>
-      <path d="M0,40 C180,50 360,20 720,40 C1080,60 1260,20 1440,40 L1440,80 L0,80 Z" fill="white"/>
-    </svg>
-  </div>
+  <WaveDivider topColor="#e8f5dc" bottomColor="#ffffff" flip />
 </section>

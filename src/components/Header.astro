@@ -1,17 +1,20 @@
 ---
 ---
 
-<header id="site-header" class="fixed left-3 right-3 md:left-5 md:right-5 bg-white/95 backdrop-blur-md z-50 rounded-[2rem] border border-slate-200/70 shadow-sm transition-all duration-300 top-3 md:top-5">
-  <div class="max-w-6xl mx-auto flex items-center justify-between gap-4 h-16 md:h-20 px-5 md:px-6">
+<header
+  id="site-header"
+  class="fixed left-1/2 -translate-x-1/2 w-[calc(100%-24px)] md:w-[calc(100%-40px)] max-w-5xl z-50 rounded-full border border-transparent bg-transparent shadow-none transition-[background-color,border-color,box-shadow,top] duration-300 top-3 md:top-5"
+>
+  <div class="flex items-center justify-between gap-4 h-14 md:h-16 px-4 md:px-6">
     <a href="#" class="text-xl md:text-2xl font-bold text-primary whitespace-nowrap shrink-0">DentalPro</a>
-    <nav class="hidden lg:flex items-center gap-7" aria-label="Основна навігація">
-      <a href="#services" class="text-on-surface-variant hover:text-primary transition-colors font-medium whitespace-nowrap">Послуги</a>
-      <a href="#about" class="text-on-surface-variant hover:text-primary transition-colors font-medium whitespace-nowrap">Про клініку</a>
-      <a href="#doctors" class="text-on-surface-variant hover:text-primary transition-colors font-medium whitespace-nowrap">Лікарі</a>
-      <a href="#reviews" class="text-on-surface-variant hover:text-primary transition-colors font-medium whitespace-nowrap">Відгуки</a>
-      <a href="#contact" class="text-on-surface-variant hover:text-primary transition-colors font-medium whitespace-nowrap">Контакти</a>
+    <nav class="hidden lg:flex items-center gap-6" aria-label="Основна навігація">
+      <a href="#services" class="text-sm text-on-surface-variant hover:text-primary transition-colors font-medium whitespace-nowrap">Послуги</a>
+      <a href="#about" class="text-sm text-on-surface-variant hover:text-primary transition-colors font-medium whitespace-nowrap">Про клініку</a>
+      <a href="#doctors" class="text-sm text-on-surface-variant hover:text-primary transition-colors font-medium whitespace-nowrap">Лікарі</a>
+      <a href="#reviews" class="text-sm text-on-surface-variant hover:text-primary transition-colors font-medium whitespace-nowrap">Відгуки</a>
+      <a href="#contact" class="text-sm text-on-surface-variant hover:text-primary transition-colors font-medium whitespace-nowrap">Контакти</a>
     </nav>
-    <a href="#contact" class="btn-primary hidden lg:inline-flex text-sm px-6 py-3">Записатися</a>
+    <a href="#contact" class="btn-primary hidden lg:inline-flex text-sm px-5 py-2.5">Записатися</a>
     <button
       id="mobile-menu-btn"
       type="button"
@@ -28,7 +31,7 @@
       </svg>
     </button>
   </div>
-  <div id="mobile-menu" class="lg:hidden hidden bg-white border-t border-slate-100 rounded-b-[2rem] px-6 py-5 shadow-lg">
+  <div id="mobile-menu" class="lg:hidden hidden bg-white border border-slate-200/80 rounded-3xl mt-2 px-6 py-5 shadow-lg">
     <nav class="flex flex-col gap-3" aria-label="Мобільна навігація">
       <a href="#services" class="mobile-link py-2 text-on-surface-variant hover:text-primary transition-colors font-medium">Послуги</a>
       <a href="#about" class="mobile-link py-2 text-on-surface-variant hover:text-primary transition-colors font-medium">Про клініку</a>
@@ -47,6 +50,17 @@
   const iconClose = document.getElementById('icon-close')!;
   let open = false;
 
+  const updateScroll = () => {
+    const scrolled = window.scrollY > 40 || open;
+    header.classList.toggle('bg-white/95', scrolled);
+    header.classList.toggle('backdrop-blur-md', scrolled);
+    header.classList.toggle('border-slate-200/80', scrolled);
+    header.classList.toggle('shadow-md', scrolled);
+    header.classList.toggle('bg-transparent', !scrolled);
+    header.classList.toggle('border-transparent', !scrolled);
+    header.classList.toggle('shadow-none', !scrolled);
+  };
+
   const setOpen = (next: boolean) => {
     open = next;
     menu.classList.toggle('hidden', !open);
@@ -54,6 +68,7 @@
     iconClose.classList.toggle('hidden', !open);
     btn.setAttribute('aria-expanded', String(open));
     btn.setAttribute('aria-label', open ? 'Закрити меню' : 'Відкрити меню');
+    updateScroll();
   };
 
   btn.addEventListener('click', () => setOpen(!open));
@@ -61,9 +76,6 @@
     link.addEventListener('click', () => setOpen(false));
   });
 
-  window.addEventListener('scroll', () => {
-    const scrolled = window.scrollY > 50;
-    header.classList.toggle('shadow-md', scrolled);
-    header.classList.toggle('shadow-sm', !scrolled);
-  }, { passive: true });
+  window.addEventListener('scroll', updateScroll, { passive: true });
+  updateScroll();
 </script>
